@@ -214,7 +214,7 @@ classdef MouseBehaviorController < handle
             end
         end
 
-        %% --------------- runNextTrial -----------------------------
+        %% --------------- runNextTrial -----------------
         function runNextTrial(obj)
             if obj.globalTrialCount > obj.totalTrialCount
                 disp('[Controller] All trials completed.');
@@ -316,7 +316,7 @@ classdef MouseBehaviorController < handle
             end
         end
 
-        %% ----------- Manual Reward -----------------
+        %% ----------- Manual Reward ------------
         % open the reward A valve
         function sendManualRewardA(obj)
             % Execute manual reward for port A when the corresponding button is clicked
@@ -335,7 +335,7 @@ classdef MouseBehaviorController < handle
         end
 
 
-        %% -------------------- Camera ----------------------
+        %% -------------------- Camera ------------
         function toggleCamera(obj)
             if ~obj.CamMgr.IsActive
                 obj.CamMgr.startCamera();
@@ -344,7 +344,7 @@ classdef MouseBehaviorController < handle
             end
         end
 
-        %% ------------------ Plot -------------------
+        %% ------------------ Plot ----------
         function toggleSniffPlot(obj)
             if obj.PlotMgr.ShowSniffPlot
                 obj.PlotMgr.toggleSniffPlot();  % Hide
@@ -353,7 +353,7 @@ classdef MouseBehaviorController < handle
             end
         end
 
-        %% ------------------------ Teensy events handling -------------------
+        %% ------------------------ Teensy events handling --------------
         function onEventPacket(obj, opcode, timestampOn, durationVal)
             % Handles events from Teensy based on opcode values
             switch opcode
@@ -451,7 +451,7 @@ classdef MouseBehaviorController < handle
             end
         end
 
-        %% -------------------------- Internal Utilities --------------------------
+        %% -------------- Internal Utilities -----------
         % function startPollingIfNeeded(obj)
         %     if ~isempty(obj.PollingTimer) && isvalid(obj.PollingTimer)
         %         stop(obj.PollingTimer);
